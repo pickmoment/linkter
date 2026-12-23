@@ -8,7 +8,7 @@
     "dev": "vite",
     "start": "vite",
     "build": "vite build",
-    "test": "node --test test/codec.test.mjs",
+    "test": "node --test test/codec.test.mjs test/backup.test.mjs",
     "test:ui": "node test/ui.mjs",
     "preview": "vite preview",
     "format": "prettier --write src test vite.config.js index.html",

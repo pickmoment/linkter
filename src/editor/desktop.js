@@ -2,7 +2,10 @@ import { icon } from '../art/icons.js'
 export function desktop(app) {
   app.innerHTML = `
  <header class="top"><div class="nav">
+ <hgroup>
  <h1>${icon('plane')}Linkter</h1>
+ <p>링크로 보내는 편지</p>
+ </hgroup>
  <nav><button data-action="new">${icon('plus')}새 편지</button>
  <button data-action="mailbox">${icon('mail')}편지함</button>
  <button data-action="help" aria-label="사용 안내" title="사용 안내">${icon('question')}</button></nav>

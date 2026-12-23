@@ -1,5 +1,6 @@
 // History stores the existing URL fragment, never a decoded message or password.
 const key = 'linkter:mail:1'
+export { key as mailKey }
 const preference = 'linkter:mail:disabled'
 export const historyEnabled = () => localStorage.getItem(preference) !== '1'
 export function setHistoryEnabled(enabled) {

@@ -11,6 +11,7 @@ import {
   letterURL,
 } from '../mail.js'
 import { drafts, removeDraft } from './drafts.js'
+import { createBackup, readBackup, mergeBackup } from './backup.js'
 import { dialog, ask } from './dialog.js'
 
 const boxes = {
@@ -63,6 +64,20 @@ function tool(name, title, action) {
   return button
 }
 
+function summary(backup) {
+  const received = backup.mail.filter((row) => row.box === 'received').length
+  return `받은 편지 ${received}통 · 보낸 편지 ${backup.mail.length - received}통 · 임시 편지 ${backup.drafts.length}통`
+}
+
+function download(backup) {
+  const file = new Blob([JSON.stringify(backup)], { type: 'application/json' })
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(file)
+  link.download = 'linkter-mailbox-' + new Date().toISOString().slice(0, 10) + '.json'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000)
+}
+
 export function openMailbox(load) {
   const el = dialog(
     '편지함',
@@ -77,8 +92,12 @@ export function openMailbox(load) {
  <div class="mail-tools"><label>${icon('search')}<input type="search" aria-label="편지 검색" placeholder="이름이나 내용 검색"></label>
  <button class="important" aria-pressed="false">${icon('favorite')}중요</button></div>
  <div class="mail-list"></div>
- <div class="mail-foot"><small role="status">이 브라우저에만 보관됩니다.</small>
- <label><input type="checkbox"> 자동 저장</label></div>`,
+ <div class="mail-foot">
+ <button class="export-mail">${icon('download')}내보내기</button>
+ <button class="import-mail">${icon('upload')}불러오기</button>
+ <input type="file" accept=".json,application/json" aria-label="편지함 백업 파일" hidden>
+ <label><input type="checkbox"> 자동 저장</label></div>
+ <small role="status">이 브라우저에만 보관됩니다.</small>`,
   )
   el.classList.add('mailbox')
   const get = (s) => el.querySelector(s)
@@ -110,7 +129,7 @@ export function openMailbox(load) {
         ? '이 임시 편지를 삭제할까요?'
         : '이 브라우저의 편지함에서 삭제할까요? 공유한 링크는 계속 열립니다.',
       '삭제',
-      () => update(() => (draft ? removeDraft(entry.time) : removeMail(entry.token))),
+      () => update(() => (draft ? removeDraft(entry) : removeMail(entry.token))),
     )
   }
   async function copy(token) {
@@ -205,14 +224,73 @@ export function openMailbox(load) {
       failed()
     }
   }
-  for (const tab of tabs)
-    tab.onclick = () => {
-      active = tab.dataset.box
-      search.value = ''
-      important.setAttribute('aria-pressed', false)
-      list.scrollTop = 0
-      refresh()
+  function showBox(box) {
+    active = box
+    search.value = ''
+    important.setAttribute('aria-pressed', false)
+    list.scrollTop = 0
+    refresh()
+  }
+  for (const tab of tabs) tab.onclick = () => showBox(tab.dataset.box)
+  get('.export-mail').onclick = () => {
+    try {
+      const backup = createBackup()
+      if (!backup.mail.length && !backup.drafts.length) {
+        note.textContent = '내보낼 편지가 없습니다.'
+        return
+      }
+      ask(
+        '편지함 내보내기',
+        summary(backup) +
+          '<br><br>편지함 전체를 JSON 파일로 저장합니다. 파일을 가진 사람은 일반 편지와 임시 편지를 읽을 수 있어요. 비밀 편지는 잠긴 상태로 저장되며 비밀번호는 포함되지 않습니다.',
+        '파일 저장',
+        () => download(backup),
+      )
+    } catch {
+      note.textContent = '편지함을 읽을 수 없어 내보내지 못했습니다.'
     }
+  }
+  const picker = get('input[type=file]')
+  const choose = get('.import-mail')
+  choose.onclick = () => picker.click()
+  picker.onchange = async () => {
+    const [file] = picker.files
+    picker.value = ''
+    if (!file) return
+    if (file.size > 16 * 1024 * 1024) {
+      note.textContent = '16MB 이하의 백업 파일을 선택해 주세요.'
+      return
+    }
+    choose.disabled = true
+    note.textContent = '백업 파일을 확인하고 있습니다.'
+    try {
+      const backup = await readBackup(await file.text())
+      if (!el.open) return
+      note.textContent = '이 브라우저에만 보관됩니다.'
+      ask(
+        '편지함 불러오기',
+        summary(backup) +
+          '<br><br>이 브라우저에 새 편지만 추가합니다. 이미 보관한 편지와 중요 표시는 그대로 유지됩니다.',
+        '추가하기',
+        () => {
+          try {
+            const { count, box } = mergeBackup(backup)
+            if (box) showBox(box)
+            note.textContent = count
+              ? `편지 ${count}통을 추가했습니다.`
+              : '새로 추가할 편지가 없습니다.'
+          } catch {
+            failed()
+          }
+        },
+      )
+    } catch {
+      note.textContent =
+        '파일을 읽을 수 없습니다. Linkter 편지함에서 내보낸 JSON 파일을 선택해 주세요.'
+    } finally {
+      choose.disabled = false
+    }
+  }
   search.oninput = filter
   important.onclick = () => {
     important.setAttribute('aria-pressed', important.getAttribute('aria-pressed') !== 'true')

@@ -1,4 +1,6 @@
 const paths = {
+  download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  upload: 'M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5',
   sound: 'M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 5q6 7 0 14',
   play: 'M6 4v16l13-8z',
   sheets: 'M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5',

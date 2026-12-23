@@ -17,6 +17,7 @@
 .mail-row,
 .open-mail,
 .mail-foot,
+.mail-foot button,
 .mail-foot label,
 .important {
   display: flex;
@@ -174,15 +175,31 @@
   width: 18px;
 }
 .mail-foot {
-  gap: 12px;
-  justify-content: space-between;
+  gap: 18px;
   border-top: 1px solid var(--line);
-  padding-top: 14px;
+  padding-top: 8px;
 }
-.mail-foot small {
+.mail-foot button {
+  gap: 5px;
+  min-height: 36px;
+  color: var(--green);
+  font-weight: 600;
+}
+.mail-foot button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.mail-foot .icon {
+  width: 16px;
+}
+.mailbox small[role='status'] {
+  margin-top: -8px;
+  color: #666e68;
   font-size: 13px;
+  word-break: keep-all;
 }
 .mail-foot label {
+  margin-left: auto;
   gap: 5px;
   white-space: nowrap;
   cursor: pointer;
@@ -226,8 +243,12 @@ body:has(.preview[open]) .mailbox::backdrop {
     width: 42px;
     aspect-ratio: 1;
   }
+  .mail-foot {
+    gap: 12px;
+    font-size: 13px;
+  }
   .mail-hint,
-  .mail-foot small {
+  .mailbox small[role='status'] {
     font-size: 12px;
   }
   .mail-meta strong {

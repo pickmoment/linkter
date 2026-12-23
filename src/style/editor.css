@@ -8,6 +8,7 @@
   width: min(1104px, 90%);
 }
 .nav,
+.nav hgroup,
 .nav nav,
 .nav button,
 h1,
@@ -24,6 +25,12 @@ h1,
 .nav {
   height: 82px;
   justify-content: space-between;
+}
+.nav hgroup {
+  gap: 16px;
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
 }
 h1 {
   gap: 10px;
@@ -512,6 +519,11 @@ body:has(.preview[open]) #app {
   }
 }
 @media (max-width: 580px) {
+  .nav hgroup {
+    flex-direction: column;
+    gap: 0;
+    font-size: 12px;
+  }
   .samples {
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
