@@ -1,0 +1,26 @@
+const paths = {
+  sound: 'M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 5q6 7 0 14',
+  play: 'M6 4v16l13-8z',
+  sheets: 'M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5',
+  search: 'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6',
+  favorite: 'M12 2 15 8.3 22 9.3 17 14.3 18.2 21.3 12 18 5.8 21.3 7 14.3 2 9.3 9 8.3Z',
+  trash: 'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7',
+  back: 'M20 12H4m7-7-7 7 7 7',
+  pen: 'M4 16 16.7 3.3a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L8 20l-5 1zM14 6l4 4M12 21h9',
+  plane: 'M21.5 2.5 2 10l8 3.5L14 22zM10 13.5l11.5-11',
+  mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
+  folder: 'M2 7V5a1 1 0 0 1 1-1h6l3 3h9a1 1 0 0 1 1 1v11H2zM2 10h20',
+  plus: 'M12 4v16M4 12h16',
+  question: 'M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0M9 9a3 3 0 1 1 5 2.24q-2 1-2 3M12 17h.01',
+  save: 'M4 3h13l4 4v14H3V3zM7 3v6h9V3M7 21v-8h10v8',
+  lock: 'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2',
+  eye: 'M1 12Q12 -4 23 12 12 28 1 12ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+  link: 'M10 13a5 5 0 0 0 7.2.2l3.1-3.1a4.8 4.8 0 1 0-6.8-6.8L11.8 5M14 11a5 5 0 0 0-7.2-.2l-3.1 3.1a4.8 4.8 0 1 0 6.8 6.8l1.7-1.7',
+  chevron: 'M6 9l6 6 6-6',
+  check: 'm5 12 4 4L19 6',
+  none: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M5 5l14 14',
+  star: 'm10 3-2 6-6 2 6 2 2 6 2-6 6-2-6-2zM19 2v5M16.5 4.5h5M19 16v5M16.5 18.5h5',
+  font: 'M5 19 12 4l7 15M7 14h10M3 19h5M16 19h5',
+}
+export const icon = (id) =>
+  `<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[id]}"/></svg>`

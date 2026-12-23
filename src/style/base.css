@@ -1,0 +1,142 @@
+@font-face {
+  font-family: Pretendard;
+  src: url('pretendard/dist/web/static/woff2-subset/Pretendard-Regular.subset.woff2')
+    format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Pretendard;
+  src: url('pretendard/dist/web/static/woff2-subset/Pretendard-SemiBold.subset.woff2')
+    format('woff2');
+  font-weight: 550 800;
+  font-display: swap;
+}
+:root {
+  --ink: #252d2a;
+  --green: #21594e;
+  --paper: #f7f6f2;
+  --line: #dcdcd5;
+  --muted: #727772;
+  color: var(--ink);
+  font:
+    16px Pretendard,
+    sans-serif;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+body {
+  background: var(--paper);
+  min-height: 100dvh;
+}
+button,
+input,
+textarea,
+select {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+  min-width: 0;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+button {
+  user-select: none;
+}
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+.icon {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  pointer-events: none;
+  flex: none;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-weight: 600;
+  background: white;
+  border: 1px solid #c9cdc8;
+  border-radius: 8px;
+  min-height: 48px;
+  padding: 8px 16px;
+  transition: background 0.15s;
+}
+.btn:hover {
+  background: #f0f2ef;
+}
+.btn.primary {
+  background: var(--green);
+  color: white;
+  border-color: transparent;
+}
+.btn.primary:hover {
+  background: #123e36;
+}
+.gate {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: min(400px, 100%);
+  padding: 36px;
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: 0 15px 50px #2926210e;
+  text-align: center;
+}
+.gate h1 {
+  font-size: 20px;
+}
+.gate .icon {
+  width: 30px;
+  height: 30px;
+  color: var(--green);
+}
+.gate p:empty {
+  display: none;
+}
+.gate input,
+.dialog-input {
+  width: 100%;
+  background: white;
+  border: 1px solid #cdd0ca;
+  border-radius: 6px;
+  padding: 11px 14px;
+  font-family: inherit;
+}
+.gate p,
+.error {
+  color: #994336;
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,124 @@
+import { papers, fonts, stamps, effects, isCard } from '../catalog.js'
+import { icon } from '../art/icons.js'
+import { stamp } from '../art/postage.js'
+import { dialog } from './dialog.js'
+import { mountParts } from './parts.js'
+import { presentation } from './presentation.js'
+import '../style/parts.css'
+export function mountControls(panel, letter, onChange) {
+  panel.innerHTML = `
+ <div class="tabset"><button>편지지</button><button>카드</button><button>세부 꾸미기</button></div>
+ <div class="samples"></div>
+ <div class="parts" hidden></div>
+ <div class="stamps"><h2>우표</h2><div class="stamp-row"></div></div>
+ <div class="option">${icon('font')}글씨체<button class="font-button" aria-label="글씨체 선택"></button></div>
+ <label class="option">${icon('star')}배경 효과<span class="dropdown"><select id="effect" aria-label="배경 효과">${effects.map(([, name], i) => '<option value="' + i + '">' + name + '</option>').join('')}</select>${icon('chevron')}</span></label>
+ <button class="option motion-settings" aria-label="개봉 · 넘김 · 소리" aria-haspopup="dialog">${icon('sheets')}개봉 · 넘김 · 소리<span></span>${icon('chevron')}</button>`
+  const get = (selector) => panel.querySelector(selector)
+  const tabs = panel.querySelectorAll('.tabset button')
+  const motion = get('.motion-settings')
+  motion.onclick = () => presentation(letter, update)
+  const selected = { true: 14, false: 8 }
+  const customByPaper = new Map()
+  const renderParts = mountParts(get('.parts'), letter, update)
+  function choosePaper(id) {
+    if (id === letter.paper) return
+    letter.paper = id
+    if (customByPaper.has(id)) letter.parts = customByPaper.get(id)
+    else delete letter.parts
+  }
+  function update() {
+    selected[isCard(letter.paper)] = letter.paper
+    if (letter.parts) customByPaper.set(letter.paper, letter.parts)
+    else customByPaper.delete(letter.paper)
+    tabs[2].classList.toggle('customized', !!letter.parts)
+    motion.querySelector('span').textContent = !letter.motion
+      ? '기본 설정'
+      : letter.motion.openSound || letter.motion.turnSound
+        ? '소리 켜짐'
+        : '동작 변경'
+    renderParts()
+    for (const item of panel.querySelectorAll('[data-key]')) {
+      item.setAttribute('aria-pressed', letter[item.dataset.key] === Number(item.value))
+    }
+    onChange()
+  }
+  function choice(key, id, name, html) {
+    const btn = document.createElement('button')
+    btn.title = name
+    btn.setAttribute('aria-label', name)
+    btn.dataset.key = key
+    btn.value = id
+    btn.innerHTML = html
+    btn.onclick = () => {
+      if (key === 'paper') choosePaper(Number(id))
+      else letter[key] = Number(id)
+      update()
+    }
+    return btn
+  }
+  function samples(custom = false) {
+    const cards = isCard(letter.paper)
+    const gallery = get('.samples')
+    gallery.replaceChildren()
+    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', i === (custom ? 2 : Number(cards))))
+    gallery.hidden = custom
+    get('.parts').hidden = !custom
+    if (custom) return
+    for (const [id, [art, name, layout, title]] of Object.entries(papers)) {
+      if (isCard(id) !== cards) continue
+      const btn = choice(
+        'paper',
+        id,
+        name,
+        `<span class="mini art-${art} ${layout}">${title || ''}</span><i>${icon('check')}</i>`,
+      )
+      gallery.append(btn)
+    }
+  }
+  tabs.forEach(
+    (tab, i) =>
+      (tab.onclick = () => {
+        if (i < 2) choosePaper(selected[!!i])
+        samples(i === 2)
+        update()
+      }),
+  )
+  stamps.forEach(([, name], i) =>
+    get('.stamp-row').append(choice('stamp', i, name, stamp(i) || icon('none'))),
+  )
+  const fontButton = get('.font-button')
+  const label = () => {
+    fontButton.innerHTML = fonts[letter.font][1] + icon('chevron')
+    fontButton.style.fontFamily = fonts[letter.font][0]
+  }
+  label()
+  fontButton.onclick = () => {
+    const modal = dialog('글씨체 선택', '<div class="font-list"></div>')
+    const list = modal.querySelector('.font-list')
+    fonts.forEach(([family, name, scale], id) => {
+      const option = document.createElement('button')
+      option.setAttribute('aria-pressed', id === letter.font)
+      option.innerHTML = '<small>' + name + '</small><span></span>' + icon('check')
+      const line = option.querySelector('span')
+      line.style.fontFamily = family
+      line.style.fontSize = 18 * scale + 'px'
+      line.textContent = letter.message.trim().split('\n')[0] || '당신에게 보내는 편지'
+      option.onclick = () => {
+        letter.font = id
+        label()
+        update()
+        modal.close()
+      }
+      list.append(option)
+    })
+  }
+  const effect = get('#effect')
+  effect.value = letter.effect
+  effect.onchange = () => {
+    letter.effect = Number(effect.value)
+    update()
+  }
+  samples()
+  update()
+}

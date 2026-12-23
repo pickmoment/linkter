@@ -1,0 +1,250 @@
+.mailbox {
+  width: min(640px, 94%);
+  overflow: hidden;
+  max-height: 93dvh;
+}
+.mailbox .dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 24px 18px;
+  max-height: calc(93dvh - 74px);
+  overflow: auto;
+}
+.mail-tabs,
+.mail-tools,
+.mail-tools label,
+.mail-row,
+.open-mail,
+.mail-foot,
+.mail-foot label,
+.important {
+  display: flex;
+  align-items: center;
+}
+.mail-tabs {
+  border-bottom: 1px solid var(--line);
+}
+.mail-tabs button {
+  flex: 1;
+  color: var(--muted);
+  height: 54px;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+}
+.mail-tabs button[aria-pressed='true'] {
+  color: var(--green);
+  border-color: currentColor;
+}
+.mail-tabs span {
+  font-size: 13px;
+  margin-left: 3px;
+  font-weight: 400;
+}
+.mail-hint,
+.mail-foot {
+  color: #666e68;
+  font-size: 14px;
+}
+.mail-tools {
+  gap: 10px;
+}
+.mail-tools label,
+.important {
+  height: 40px;
+  border-radius: 7px;
+  background: white;
+  border: 1px solid var(--line);
+  gap: 9px;
+  padding-inline: 12px;
+  color: #727971;
+}
+.mail-tools label {
+  flex: 1;
+}
+.mail-tools label:focus-within {
+  border-color: var(--green);
+}
+.mail-tools input {
+  width: 100%;
+  outline: none;
+  color: var(--ink);
+  font-size: 15px;
+}
+.mail-tools svg {
+  width: 17px;
+}
+.important[hidden] {
+  display: none;
+}
+.important[aria-pressed='true'] {
+  color: var(--green);
+  background: #edf2ed;
+  border-color: var(--green);
+}
+.mailbox [aria-pressed='true'] .icon {
+  fill: #dca540;
+  stroke: #bd8820;
+}
+.mail-list {
+  min-height: min(200px, 28dvh);
+  height: min(360px, 45dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.mail-empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  height: 100%;
+  gap: 14px;
+  color: var(--muted);
+}
+.mail-empty svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.1;
+}
+.mail-row {
+  gap: 6px;
+  padding-block: 13px;
+  border-bottom: 1px solid #e8e7e2;
+}
+.open-mail {
+  flex: 1;
+  gap: 16px;
+  text-align: left;
+}
+.open-mail:hover strong {
+  color: var(--green);
+  text-decoration: underline;
+}
+.mail-art {
+  width: 68px;
+  aspect-ratio: 1.2;
+  background: var(--art, none) center bottom/cover #eeeee8;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px #38383014;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.mail-meta {
+  display: grid;
+  min-width: 0;
+  line-height: 1.55;
+}
+.mail-meta > * {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mail-meta strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.mail-meta span {
+  font-size: 14px;
+  color: #616a65;
+}
+.mail-meta time {
+  font-size: 12px;
+  letter-spacing: 0;
+  color: #777e78;
+}
+.mail-row .tool {
+  width: 35px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  color: #797e78;
+  border-radius: 7px;
+}
+.mail-row .tool:hover {
+  background: #edf0eb;
+  color: var(--green);
+}
+.mail-row .trash:hover {
+  color: #a34235;
+  background: #f8e8e3;
+}
+.mail-row .icon {
+  width: 18px;
+}
+.mail-foot {
+  gap: 12px;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.mail-foot small {
+  font-size: 13px;
+}
+.mail-foot label {
+  gap: 5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mail-foot input {
+  accent-color: var(--green);
+  width: 15px;
+  height: 15px;
+}
+body:has(.preview[open]) .mailbox {
+  visibility: hidden;
+}
+body:has(.preview[open]) .mailbox::backdrop {
+  background: transparent;
+}
+@media (max-width: 550px) {
+  .mailbox .dialog-body {
+    padding: 0 14px 14px;
+    gap: 10px;
+  }
+  .mail-tabs button {
+    font-size: 14px;
+  }
+  .mail-tabs span {
+    font-size: 12px;
+    margin-left: 0;
+  }
+  .open-mail {
+    gap: 9px;
+  }
+  .mail-row {
+    gap: 2px;
+  }
+  .mail-row .tool {
+    width: 31px;
+  }
+  .mail-tools {
+    gap: 6px;
+  }
+  .mail-art {
+    width: 42px;
+    aspect-ratio: 1;
+  }
+  .mail-hint,
+  .mail-foot small {
+    font-size: 12px;
+  }
+  .mail-meta strong {
+    font-size: 14px;
+  }
+  .mail-tools label,
+  .important {
+    padding-inline: 9px;
+    gap: 6px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .mail-art {
+    display: none;
+  }
+  .mail-tabs span {
+    display: none;
+  }
+}

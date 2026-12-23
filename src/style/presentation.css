@@ -1,0 +1,131 @@
+.motion-settings {
+  min-height: 42px;
+  text-align: left;
+}
+.motion-settings span {
+  margin-left: auto;
+  color: var(--green);
+  font-weight: 400;
+  font-size: 14px;
+}
+.motion-settings .icon:last-child {
+  transform: rotate(-90deg);
+  width: 16px;
+}
+.motion-settings:hover {
+  color: var(--green);
+}
+.presentation {
+  width: min(468px, 94%);
+}
+.presentation section {
+  display: grid;
+  grid-template-columns: 35% minmax(0, 1fr);
+  gap: 10px 18px;
+}
+.presentation section + section {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.presentation h2 {
+  grid-column: 1 / -1;
+}
+.motion-picker {
+  display: flex;
+  gap: 8px;
+}
+.motion-picker .dropdown {
+  width: 100%;
+  min-width: 0;
+}
+.motion-picker button {
+  flex: none;
+  width: 44px;
+  border-radius: 7px;
+  background: #e8f0eb;
+  color: var(--green);
+}
+.motion-picker button:enabled:hover {
+  background: #dce9e0;
+}
+.motion-picker button:disabled {
+  color: var(--muted);
+  cursor: default;
+  background: #f2f1eb;
+}
+.motion-hint {
+  color: #636b65;
+  font-size: 14px;
+}
+.presentation .buttons button:first-child {
+  margin-right: auto;
+}
+.scene {
+  display: grid;
+  place-items: center;
+  grid-row: 2 / span 2;
+  height: 98px;
+  background: #f1efe8;
+  border-radius: 7px;
+  overflow: clip;
+  isolation: isolate;
+}
+.scene > * {
+  grid-area: 1 / 1;
+  width: 72%;
+  min-height: 0;
+  box-shadow: 0 2px 6px #3e35242e;
+  border-radius: 1px;
+}
+.scene .address {
+  font-size: 6cqi;
+}
+.scene .card-face {
+  aspect-ratio: 1.55;
+  outline-offset: -4px;
+}
+.scene .card-face span {
+  font-size: 8px;
+}
+.scene .sample-sheet {
+  width: 45%;
+  height: 78px;
+  padding: 0;
+}
+.scene .sample-sheet.card {
+  width: 72%;
+  height: auto;
+  aspect-ratio: 1.55;
+}
+.scene .sample-sheet i {
+  position: absolute;
+  inset: 16% 14% 48%;
+  background: repeating-linear-gradient(currentColor 0 1px, transparent 1px 6px);
+  opacity: 0.38;
+}
+.scene .sample-sheet.second i {
+  inset: 20% 32% 65% 14%;
+}
+.scene .turning-leaf {
+  z-index: 1;
+}
+@media (max-width: 430px) {
+  .presentation .dialog-body {
+    padding: 16px;
+  }
+  .presentation section {
+    gap: 8px 10px;
+    grid-template-columns: minmax(0, 1fr) minmax(184px, 64%);
+  }
+  .motion-picker select {
+    padding-inline: 8px 22px;
+    font-size: 14px;
+  }
+  .motion-picker .dropdown svg {
+    right: 6px;
+    width: 14px;
+  }
+  .scene .sample-sheet:not(.card) {
+    width: 57%;
+  }
+}

@@ -1,0 +1,493 @@
+.sheet .icon {
+  display: inline-grid;
+  place-items: center;
+  height: auto;
+}
+.sheet .icon svg {
+  display: block;
+  width: 100%;
+}
+.sheet {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  --spacing: 36px;
+  --guide: #c2b8ac96;
+  --edge-size: 10px;
+  padding: var(--edge-size);
+  border-radius: 5px;
+  background: var(--pattern);
+  color: #57404b;
+  box-shadow:
+    0 0 0 1.5px #9f7a82,
+    3px 4px 0 #75425928;
+}
+.reading .sheet {
+  width: min(100%, 720px);
+  min-height: min(640px, 83dvh);
+  box-shadow:
+    0 0 0 1px #86587540,
+    0 12px 40px #7e53833b;
+  animation: arrive 0.55s ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.theme-air {
+  --pattern: repeating-linear-gradient(
+    135deg,
+    #f38791 0 15px,
+    #fff8ea 15px 28px,
+    #84b7e2 28px 43px,
+    #fff8ea 43px 56px
+  );
+  --page: #fffbed;
+}
+.theme-berry {
+  --pattern:
+    repeating-linear-gradient(0deg, #f285a452 0 10px, transparent 10px 20px),
+    repeating-linear-gradient(90deg, #f285a452 0 10px, transparent 10px 20px), #fff4f4;
+  --page: #fff6f5;
+  --guide: #efc9d5;
+  --edge-size: 16px;
+}
+.theme-night {
+  --pattern: radial-gradient(#ffefa6 1.5px, transparent 2px) 0 0/14px 14px, #6c73b4;
+  --page: linear-gradient(#dee4ff, #f9eaff);
+  --guide: #c2c1e6;
+  --edge-size: 15px;
+}
+.theme-garden {
+  --pattern: repeating-linear-gradient(45deg, #b2dfb6 0 7px, #dff5d9 7px 14px);
+  --page: #f6ffed;
+  --guide: #bdd7b2;
+  --edge-size: 14px;
+}
+.theme-sakura {
+  --pattern: radial-gradient(#fff9d7 2px, transparent 2px) 0 0/12px 12px, #ffb6cb;
+  --page: linear-gradient(#fff0f1, #ffdbdf);
+}
+.theme-sea {
+  --pattern: repeating-linear-gradient(0deg, #8cd7e9 0 6px, #f8fff7 6px 9px);
+  --page: linear-gradient(#faffff, #cdf1ff);
+}
+.theme-honey {
+  --pattern:
+    repeating-linear-gradient(#ffcd7940 0 9px, transparent 9px 18px),
+    repeating-linear-gradient(90deg, #ffcd7990 0 9px, transparent 9px 18px), #fff8d6;
+  --page: #fffbe0;
+  --edge-size: 16px;
+}
+.theme-lilac {
+  --pattern: repeating-linear-gradient(45deg, #c5ade3 0 9px, #efdcfe 9px 18px);
+  --page: #fbf4ff;
+  --guide: #dacbec;
+}
+:is(.theme-garden, .theme-lilac, .theme-sakura),
+:is(.theme-garden, .theme-lilac, .theme-sakura) .surface {
+  border-radius: 34px;
+}
+:is(.theme-night, .theme-sakura) .lines {
+  background: none;
+}
+.theme-night .surface {
+  border-radius: 56px 56px 0 0;
+}
+.reading .sheet:is(.theme-night, .theme-sakura) {
+  min-height: min(460px, 72dvh);
+}
+.reading :is(.theme-night, .theme-sakura) .lines {
+  display: grid;
+  align-items: center;
+  text-align: center;
+  padding-block: 14px;
+}
+.theme-berry .surface,
+.theme-honey .surface {
+  outline: 1px dashed #b67c7a;
+  outline-offset: -6px;
+}
+.surface {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 30px 18px;
+  position: relative;
+  background: var(--page);
+  box-shadow: 0 0 0 1px #95644c33;
+}
+.surface:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.087;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.89' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+.font-hand {
+  font:
+    24px Gaegu,
+    cursive;
+}
+.font-pixel {
+  font:
+    17px Galmuri,
+    sans-serif;
+}
+.font-sans {
+  font:
+    18px 'Malgun Gothic',
+    sans-serif;
+}
+.font-serif {
+  font:
+    19px Batang,
+    serif;
+}
+.salute {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 63%;
+  line-height: 1.3;
+  min-height: 44px;
+  padding-top: 4px;
+}
+.salute.absent {
+  visibility: hidden;
+}
+.salute b {
+  font:
+    bold 27px Gaegu,
+    cursive;
+  color: #754d56;
+}
+.salute span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: keep-all;
+}
+.surface > .salute span {
+  flex: 1;
+}
+.sheet input {
+  width: 100%;
+}
+.sheet :is(textarea, input):focus {
+  outline: none;
+}
+.sheet :is(textarea, input)::placeholder {
+  color: #986f76;
+  opacity: 0.82;
+}
+.lines {
+  flex: auto;
+  position: relative;
+  margin-top: 32px;
+  margin-bottom: 12px;
+  line-height: var(--spacing);
+  background: repeating-linear-gradient(
+    transparent 0 calc(var(--spacing) - 1px),
+    var(--guide) calc(var(--spacing) - 1px) var(--spacing)
+  );
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.lines textarea {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  scrollbar-width: thin;
+  scrollbar-color: #e0b8ba transparent;
+}
+.signature {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  min-height: 79px;
+}
+.signature .salute {
+  justify-content: flex-end;
+  width: 57%;
+  margin-bottom: 4px;
+}
+.signature span {
+  width: fit-content;
+  max-width: 68%;
+}
+.signature input {
+  width: 6em;
+  max-width: 100%;
+}
+.vignette {
+  width: 39%;
+  position: relative;
+  height: 0;
+  padding-bottom: 16.9%;
+  pointer-events: none;
+}
+.vignette i,
+.vignette .icon {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  width: 13%;
+}
+.vignette i svg {
+  display: block;
+  width: 100%;
+}
+.vignette i:nth-child(1) {
+  left: 0;
+  bottom: 5%;
+  width: 10%;
+}
+.vignette i:nth-child(2) {
+  left: 10%;
+  width: 19%;
+}
+.vignette i:nth-child(3) {
+  width: 53%;
+  left: 21%;
+  bottom: 0;
+}
+.vignette i:nth-child(4) {
+  left: 68%;
+  bottom: 6%;
+}
+.vignette i:nth-child(5) {
+  left: 82%;
+  width: 14%;
+}
+.vignette .heart:nth-child(6) {
+  width: 9%;
+  left: 12%;
+  bottom: 56%;
+  transform: rotate(-10deg);
+}
+.vignette > .heart:last-child {
+  width: 12%;
+  left: 71%;
+  bottom: 74%;
+  transform: rotate(9deg);
+}
+.vignette i.feature {
+  width: 39%;
+  left: 12%;
+}
+.vignette i.accent {
+  width: 25%;
+  left: 51%;
+  bottom: 25%;
+}
+.vignette i .icon {
+  width: 100%;
+  position: static;
+}
+.vignette > .spark {
+  width: 9%;
+  bottom: 67%;
+  left: 3%;
+}
+.vignette > .spark:last-child {
+  left: 79%;
+  bottom: 20%;
+}
+.stamp {
+  --tone: #ffbacc;
+  padding: 8%;
+  aspect-ratio: 0.9;
+  display: grid;
+  background: white;
+  mask:
+    linear-gradient(black, black) center/calc(100% - 6px) calc(100% - 6px) no-repeat,
+    radial-gradient(circle at 3px 3px, transparent 1.5px, black 2px) -3px -3px / calc(100% / 9)
+      calc(100% / 10);
+}
+.stamp > div {
+  display: grid;
+  place-items: center;
+  background: var(--tone);
+  border: 1px solid #a66c7675;
+  box-shadow: inset 0 0 0 2px #ffffff80;
+}
+.stamp .icon {
+  width: 68%;
+}
+.stamp.cat {
+  --tone: #ffe19c;
+}
+.stamp.cherry {
+  --tone: #bce7c3;
+}
+.stamp.star {
+  --tone: #accdf8;
+}
+.stamp.bear {
+  --tone: #ffdaca;
+}
+.stamp.flower {
+  --tone: #b5e4f6;
+}
+.stamp.planet {
+  --tone: #dfc6f9;
+}
+.stamp.clover {
+  --tone: #f9f2b4;
+}
+.postage {
+  position: absolute;
+  right: 24px;
+  top: 14px;
+  width: 76px;
+  pointer-events: none;
+  transform: rotate(7deg);
+  filter: drop-shadow(0 0 1px #965972);
+}
+.postmark {
+  position: absolute;
+  width: 157%;
+  top: 32%;
+  right: 58%;
+  color: #76535b;
+  opacity: 0.68;
+  transform: rotate(-18deg);
+}
+.particles,
+.particles i {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.particles {
+  overflow: hidden;
+  border-radius: inherit;
+}
+.particles i {
+  left: calc(4% + mod(var(--i) * 29%, 91%));
+  top: calc(8% + mod(var(--i) * 43%, 86%));
+  width: 14px;
+  height: 14px;
+  animation: glow 4.2s ease-in-out infinite;
+  animation-delay: calc(-0.73s * var(--i));
+}
+.particles .icon {
+  width: 100%;
+  display: block;
+}
+.particles i:nth-child(even) {
+  width: 9px;
+}
+.particles i:nth-child(3n) {
+  left: 3%;
+}
+.particles i:nth-child(3n + 1) {
+  left: auto;
+  right: 3%;
+}
+.reading .particles i:nth-child(3n + 2) {
+  display: none;
+}
+.love i,
+.petals i {
+  animation-name: float;
+  animation-duration: 7s;
+  top: auto;
+  bottom: -18px;
+}
+.petals i {
+  animation-direction: reverse;
+}
+@keyframes glow {
+  0%,
+  55%,
+  100% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  77% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 0.65;
+  }
+  50% {
+    translate: 14px -320px;
+    rotate: 15deg;
+  }
+  100% {
+    translate: -12px -640px;
+    rotate: -15deg;
+  }
+}
+@media (max-width: 650px) {
+  .sheet {
+    --spacing: 31px;
+    --edge-size: 8px;
+  }
+  .surface {
+    padding: 14px;
+  }
+  .font-hand {
+    font-size: 21px;
+  }
+  .font-pixel {
+    font-size: 15px;
+  }
+  .salute {
+    gap: 5px;
+  }
+  .salute b {
+    font-size: 22px;
+  }
+  .postage {
+    width: 49px;
+    right: 12px;
+    top: 11px;
+  }
+  .signature {
+    min-height: 60px;
+  }
+  .signature .salute {
+    width: 63%;
+    min-height: 0;
+  }
+  .signature span {
+    max-width: 62%;
+  }
+  .signature input {
+    max-width: 100%;
+  }
+  .lines {
+    margin-top: 16px;
+  }
+  .theme-night .surface {
+    border-radius: 30px 30px 0 0;
+  }
+  .vignette {
+    width: 35%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .particles {
+    display: none;
+  }
+}

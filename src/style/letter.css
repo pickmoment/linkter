@@ -1,0 +1,536 @@
+.art-lake {
+  --art: url('../art/prints/lake.webp');
+  --tint: #fdfaf2;
+}
+.art-poppy {
+  --art: url('../art/prints/poppy.webp');
+  --tint: #fff4ee;
+}
+.art-olive {
+  --art: url('../art/prints/olive.webp');
+  --tint: #f5f4e7;
+}
+.art-linen {
+  --art: url('../art/prints/linen.webp');
+  --tint: #fcf7eb;
+}
+.art-coast {
+  --art: url('../art/prints/coast.webp');
+  --tint: #f4f8f6;
+}
+.art-dusk {
+  --art: url('../art/prints/dusk.webp');
+  --tint: #1d334e;
+}
+.reading {
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+  padding: clamp(14px, 4vw, 60px);
+}
+.page,
+.card-face {
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  background-color: var(--tint);
+  color: #383e3b;
+  box-shadow:
+    0 2px 5px #5b544817,
+    0 14px 32px #5b544816,
+    0 0 0 1px #5b544817;
+  border-radius: 2px;
+}
+.page {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  --size: 19px;
+  --leading: 39px;
+  --guide: #81796645;
+  font:
+    calc(var(--size) * var(--scale))/var(--leading) var(--script),
+    serif;
+  letter-spacing: 0;
+  padding: 50px 8% 0;
+  container-type: inline-size;
+}
+.page:before {
+  content: '';
+  inset: auto 0 0;
+  height: min(80cqi, 100%);
+  position: absolute;
+  background: var(--art) center bottom/100% auto no-repeat;
+  mask-image: linear-gradient(transparent, black 35%);
+  z-index: -1;
+  pointer-events: none;
+}
+.page.art-dusk {
+  color: #fff6e4;
+  --guide: #fffaf243;
+}
+
+[data-frame] {
+  --edge-color: #a4864dbd;
+  outline-offset: -17px;
+}
+[data-frame='1'] {
+  outline: 1px solid var(--edge-color);
+}
+[data-frame='2'] {
+  outline: 3px double var(--edge-color);
+}
+[data-frame='3'] {
+  outline: 1.5px dashed var(--edge-color);
+}
+[data-frame].art-dusk {
+  --edge-color: #ffe6b599;
+}
+.page.border {
+  padding-bottom: 60px;
+}
+.page.plain:before {
+  background-size: 87% auto;
+  background-position: left bottom;
+}
+.page.plain {
+  padding-bottom: 80px;
+}
+.page.plain .sender {
+  max-width: 48%;
+  margin-right: 4%;
+}
+
+.page .post {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.frank {
+  position: absolute;
+  right: 6%;
+  top: min(6%, 36px);
+  width: 11%;
+  max-width: 83px;
+  transform: rotate(7deg);
+}
+.frank svg {
+  position: absolute;
+  width: 166%;
+  right: 51%;
+  top: 31%;
+  opacity: 0.58;
+  transform: rotate(-17deg);
+}
+.stamp-shadow {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 0 1.1px #7064558a);
+}
+.print-stamp {
+  display: block;
+  aspect-ratio: 0.8;
+  background-color: #fffdf4;
+  padding: 9%;
+  position: relative;
+  mask:
+    linear-gradient(black, black) center/calc(100% - 6px) calc(100% - 6px) no-repeat,
+    radial-gradient(circle at 3px 3px, transparent 1.6px, black 2px) -3px -3px / calc(100% / 8)
+      calc(100% / 10);
+}
+.print-stamp:before {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  background: var(--art) 17% bottom/auto 166%;
+  box-shadow: inset 0 0 0 1px #79653b30;
+}
+.print-stamp.art-poppy:before {
+  background-position: 6% bottom;
+}
+.print-stamp.art-dusk:before {
+  background-position: 15% bottom;
+}
+.print-stamp.art-coast:before {
+  background-position: 21% bottom;
+}
+.print-stamp > span {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  inset: 12% 12% auto;
+  font: 8px Georgia;
+  color: #52625d;
+}
+.art-dusk.print-stamp > span {
+  color: #fff;
+}
+.stamp-row .print-stamp > span {
+  font-size: 5px;
+}
+.address-line {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  max-width: 66%;
+  overflow-wrap: anywhere;
+}
+.address-line b {
+  font:
+    italic 24px Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.address-line span {
+  min-width: 0;
+  white-space: pre-wrap;
+}
+.page input {
+  width: 100%;
+  max-width: 100%;
+}
+.sender {
+  align-self: flex-end;
+  margin-top: 20px;
+  justify-content: flex-end;
+}
+.sender input {
+  width: 6em;
+}
+.page input::placeholder,
+.page textarea::placeholder {
+  opacity: 0.65;
+  color: inherit;
+}
+.page input:focus,
+.page textarea:focus {
+  outline: none;
+}
+.page input:focus {
+  box-shadow: 0 1px #a69b7a66;
+}
+.body-text {
+  flex: auto;
+  position: relative;
+  margin-top: 42px;
+  min-height: 3lh;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.page[data-ruling='1'] :is(.body-text:not(:has(textarea)), textarea) {
+  background: repeating-linear-gradient(
+      transparent 0 calc(var(--leading) - 1px),
+      var(--guide) calc(var(--leading) - 1px) var(--leading)
+    )
+    local;
+}
+.body-text textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  scrollbar-width: thin;
+  scrollbar-color: #adad9959 transparent;
+}
+.reading .page,
+.card-face {
+  max-width: 736px;
+  min-height: min(660px, 82dvh);
+}
+.reading .page {
+  padding-inline: min(8%, 64px);
+}
+.reading .page .body-text {
+  min-height: 4lh;
+}
+.card .heading,
+.card-face span {
+  font:
+    italic 38px Georgia,
+    serif;
+  text-align: center;
+  color: #854534;
+}
+.card .heading {
+  margin: 10px auto 20px;
+  width: 76%;
+}
+.page.card {
+  padding-bottom: 54px;
+}
+.reading .page.card,
+.card-face {
+  cursor: pointer;
+  min-height: min(475px, 72dvh);
+}
+.card .body-text {
+  margin-block: 18px 5px;
+}
+.card .address-line {
+  max-width: 70%;
+}
+.card .frank {
+  width: 9%;
+  right: 4%;
+}
+.card.invite .heading {
+  color: #505e43;
+  letter-spacing: 0.05em;
+}
+.card.invite:before,
+.card.thanks:before {
+  background-size: 50% auto;
+  background-position: left bottom;
+  opacity: 0.64;
+}
+.card.art-dusk .heading {
+  color: #ffe2ae;
+}
+.page[data-ruling='2'] :is(.body-text:not(:has(textarea)), textarea) {
+  --guide: color-mix(in srgb, currentColor 12%, transparent);
+  background:
+    linear-gradient(to left, var(--guide) 1px, transparent 1px) 0 0 / calc(var(--leading) / 2) 100%
+      local,
+    linear-gradient(to top, var(--guide) 1px, transparent 1px) 0 0/100% calc(var(--leading) / 2)
+      local;
+}
+.page.custom-print:not(.panorama):before {
+  background-size: 100% auto;
+  background-position: center bottom;
+  mask-image: linear-gradient(transparent, black 35%);
+  mask-composite: add;
+  opacity: 0.34;
+}
+.page.custom-print:not(.card, .ruled):before {
+  height: min(80cqi, 100%);
+  opacity: 0.55;
+}
+.page.custom-print.ruled:before {
+  opacity: 0.95;
+}
+.page.custom-print.ruled:is(.art-poppy, .art-olive):before {
+  background-size: 76% auto;
+  background-position: left bottom;
+}
+
+.card:not(.postcard, .panorama) .body-text {
+  text-align: center;
+  align-content: center;
+}
+.card:not(.postcard, .panorama) textarea {
+  text-align: center;
+  align-content: center;
+}
+.card.postcard {
+  padding-right: 40%;
+  padding-left: 6%;
+}
+.card.postcard:after {
+  content: '';
+  position: absolute;
+  left: 64%;
+  width: 28%;
+  top: 30%;
+  bottom: 15%;
+  border-left: 1px solid #8a826560;
+  background: repeating-linear-gradient(transparent 0 30px, #948b7445 30px 31px) 20px center/100%
+    140px no-repeat;
+  pointer-events: none;
+}
+.card.postcard:before {
+  opacity: 0.19;
+}
+.card.postcard .heading {
+  font: 16px Georgia;
+  letter-spacing: 0.3em;
+  text-align: left;
+  width: 100%;
+  margin-bottom: 24px;
+}
+.card.postcard .address-line {
+  max-width: 100%;
+}
+.card.panorama .heading {
+  margin: 0;
+}
+.card.panorama {
+  padding-bottom: 150px;
+}
+.card.panorama:before {
+  background-size: 100% 82%;
+  mask-image: linear-gradient(to top, black 0 95px, transparent 156px);
+}
+.fall,
+.fall i {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fall i {
+  left: calc(2% + mod(var(--i) * 31%, 95%));
+  background: #fff;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  animation: drift 9s linear infinite;
+  animation-delay: calc(-1.3s * var(--i));
+}
+.fall.petal i {
+  background: #f1a69c;
+  border-radius: 90% 0;
+  width: 9px;
+  height: 12px;
+}
+@keyframes drift {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  80% {
+    opacity: 0.72;
+  }
+  50% {
+    translate: 26px 390px;
+    rotate: 200deg;
+  }
+  100% {
+    translate: 0 780px;
+    rotate: 420deg;
+  }
+}
+@media (max-width: 1050px) {
+  .page {
+    padding-inline: 7%;
+    --size: 17px;
+    --leading: 35px;
+  }
+  .card .heading {
+    font-size: 29px;
+  }
+  .page.plain {
+    padding-bottom: 52px;
+  }
+}
+@media (max-width: 600px) {
+  .page {
+    --size: 16px;
+    --leading: 32px;
+    padding-top: 25px;
+    padding-bottom: 22vw;
+  }
+  .address-line {
+    gap: 8px;
+  }
+  .address-line b {
+    font-size: 19px;
+  }
+  .sender {
+    margin-top: 12px;
+  }
+  .body-text {
+    margin-top: 22px;
+  }
+  .frank {
+    width: 13%;
+    right: 5%;
+    top: 20px;
+  }
+  .frank .print-stamp > span {
+    font-size: 5px;
+  }
+  .page.plain .sender {
+    max-width: 59%;
+  }
+
+  [data-frame] {
+    outline-offset: -10px;
+  }
+  .page.border {
+    padding-bottom: 31px;
+  }
+  .reading .page {
+    min-height: min(560px, 76dvh);
+  }
+  .card .heading {
+    font-size: 22px;
+    width: 84%;
+    align-self: flex-start;
+    margin-left: 0;
+  }
+  .card.postcard {
+    padding-right: 7%;
+  }
+  .card.postcard:after {
+    display: none;
+  }
+  .card.postcard .heading {
+    font-size: 13px;
+  }
+  .card.panorama {
+    padding-bottom: 110px;
+  }
+  .card .frank {
+    width: 11%;
+  }
+  .card .sender input {
+    min-width: 0;
+  }
+  .page.card:not(.panorama) {
+    padding-bottom: 38px;
+  }
+  .card.postcard:before {
+    opacity: 0.28;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fall {
+    display: none;
+  }
+}
+.reading,
+.paper-area {
+  container-type: inline-size;
+}
+.page.ruled:not(.card) {
+  padding-bottom: min(29cqw, 220px);
+}
+
+.page.art-dusk:before {
+  background-size: 100% auto;
+  mask-image: linear-gradient(transparent, black 26%);
+}
+.page.card:not(.art-dusk):before {
+  height: 100%;
+}
+
+.page.plain:before,
+.card.thanks:before,
+.card.invite:before {
+  mask-image:
+    linear-gradient(transparent, black 30%), linear-gradient(to right, black 0 68%, transparent 80%);
+  mask-composite: intersect;
+}
+.card.thanks:before,
+.card.invite:before {
+  mask-image:
+    linear-gradient(transparent, black 50%), linear-gradient(to right, black 0 25%, transparent 40%);
+}
+.page.card.panorama:before {
+  height: 380px;
+  background-size: 100% auto;
+}
+.card.birthday:before {
+  opacity: 0.33;
+}
+.page.plain:before {
+  height: min(70cqi, 100%);
+}
+.page.plain .body-text {
+  margin-bottom: min(12cqw, 90px);
+}
