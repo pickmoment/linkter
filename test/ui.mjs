@@ -56,6 +56,107 @@ try {
     await page.locator('textarea').waitFor()
     assert.equal(await page.locator('.nav hgroup p').innerText(), '링크로 보내는 편지')
     await screenshot(page, 'editor')
+    assert.equal(await page.locator('.samples button').count(), 12)
+    assert.equal(await page.locator('.stamp-row button').count(), 12)
+    // A missing asset may return the SPA's HTML with status 200. Check the
+    // actual CSS URL in the browser and make sure its contents are an image.
+    const decodedStamps = (locator) =>
+      locator.evaluateAll(async (nodes) =>
+        Promise.all(
+          nodes.map(async (node) => {
+            const css = getComputedStyle(node, '::before').backgroundImage
+            const image = new Image()
+            image.src = css.match(/^url\("(.+)"\)$/)[1]
+            try {
+              await image.decode()
+            } catch {
+              throw Error('Cannot load stamp: ' + image.src)
+            }
+            return image.src
+          }),
+        ),
+      )
+    const stampArt = await decodedStamps(page.locator('.stamp-row .print-stamp'))
+    assert.equal(new Set(stampArt).size, 11)
+    assert.ok(stampArt.every((url) => url.includes('stamp-')))
+    assert.deepEqual(
+      await page.locator('.stamp-row .print-stamp').allTextContents(),
+      Array(11).fill('POST'),
+    )
+    await click('명화 컬렉션')
+    const masterpieces = page.locator('.art-stamps .print-stamp')
+    const allArt = [...stampArt]
+    for (const [group, label, art, tag] of [
+      ['한국 명화', '특급 배달', 'tiger', 'korean-art'],
+      ['세계 명화 2', '수련 사이 빼꼼', 'lilies', 'world-art'],
+      ['세계 명화 1', '오리의 대항해', 'wave', 'masterpieces'],
+    ]) {
+      await click(group)
+      assert.equal(await masterpieces.count(), 6)
+      assert.deepEqual(await masterpieces.allTextContents(), Array(6).fill(''))
+      const galleryArt = await decodedStamps(masterpieces)
+      assert.ok(galleryArt.every((url) => url.includes('stamp-')))
+      allArt.push(...galleryArt)
+      await screenshot(page, tag)
+      await click(label)
+      await page.locator('.page .print-stamp.art-' + art).waitFor()
+      await click('명화 컬렉션')
+      assert.equal(
+        await page.locator('.collection-groups [aria-pressed=true]').textContent(),
+        group,
+      )
+      assert.equal(
+        await page.locator('.art-stamps [aria-pressed=true]').getAttribute('aria-label'),
+        label,
+      )
+    }
+    assert.equal(new Set(allArt).size, 29)
+    await click('닫기')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await click('미리보기')
+    await click('봉투 열기')
+    await page.locator('.preview .print-stamp.art-wave').waitFor()
+    await click('편집으로 돌아가기')
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await click('우표 없음')
+    assert.equal(await page.locator('.page .print-stamp').count(), 0)
+    await click('고양이의 오후')
+    await click('낮잠 고양이')
+    for (const [index, effect] of [
+      'hearts',
+      'confetti',
+      'stars',
+      'leaves',
+      'rain',
+      'bubbles',
+    ].entries()) {
+      await page.locator('#effect').selectOption(String(index + 3))
+      const particle = page.locator('.fall.' + effect + ' i').first()
+      assert.ok(await particle.evaluate((el) => el.getAnimations().length > 0))
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    assert.ok(await page.locator('.fall').isHidden())
+    await click('미리보기')
+    await click('봉투 열기')
+    await page.locator('.preview .page.art-tea .print-stamp.art-cat').waitFor()
+    assert.equal(await page.locator('.preview .print-stamp').textContent(), 'POST')
+    await click('편집으로 돌아가기')
+    await click('카드')
+    assert.equal(await page.locator('.samples button').count(), 12)
+    await click('추석 카드')
+    await click('단풍잎')
+    await page.locator('#effect').selectOption('6')
+    await screenshot(page, 'autumn')
+    await click('미리보기')
+    assert.equal(await page.locator('.preview .card-face').textContent(), '풍성한 한가위')
+    await click('카드 뒤집기')
+    await page.locator('.preview .card.art-autumn .fall.leaves').waitFor({ state: 'attached' })
+    await click('편집으로 돌아가기')
+    await click('세부 꾸미기')
+    await click('겨울 마을')
+    await page.locator('.page.art-winter .print-stamp.art-maple').waitFor()
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await click('새 편지')
     await page.getByLabel('받는 사람').fill('소중한 나의 친구')
     await page.getByLabel('보내는 사람').fill('하늘이')
     const message =

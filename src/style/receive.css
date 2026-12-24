@@ -273,6 +273,13 @@
 .card-face.art-dusk span {
   color: #ffe2ae;
 }
+.card-face:is(.art-autumn, .art-winter, .art-blossom, .art-tea, .art-dawn, .art-meadow) span {
+  color: var(--accent);
+  top: 19%;
+}
+.reading .card-face:is(.love, .cheer, .comfort) span {
+  font-size: clamp(32px, 7vw, 82px);
+}
 .card-face.opening,
 .card.opening {
   animation: turn-out 0.36s ease-in both;

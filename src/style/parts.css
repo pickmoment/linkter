@@ -54,7 +54,7 @@
   aspect-ratio: 1;
   max-height: 61px;
   border-radius: 5px;
-  background: var(--art) 28% bottom/auto 145%;
+  background: var(--art) 30% bottom/auto 135%;
   box-shadow: inset 0 0 0 1px #76624424;
   transition: translate 0.2s;
 }

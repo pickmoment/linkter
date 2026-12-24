@@ -1,8 +1,9 @@
 import { stamps } from '../catalog.js'
 export function stamp(index) {
-  const [art] = stamps[index]
+  const [art, , artist] = stamps[index]
   if (art === 'none') return ''
-  return `<span class="stamp-shadow"><span class="print-stamp art-${art}"><span>POST <b>₩ 50</b></span></span></span>`
+  const label = artist ? '' : '<span>POST</span>'
+  return `<span class="stamp-shadow"><span class="print-stamp art-${art}">${label}</span></span>`
 }
 export function postmark(id) {
   if (id === 4) return ''

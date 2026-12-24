@@ -21,6 +21,21 @@ beforeEach(() => {
 const entry = { box: 'sent', time: 123, token: 'gADGxw', starred: true }
 const draft = { time: 123, letter: { ...blank(), message: '초안' } }
 
+test('restores new card, stamp, effect and custom print from mail and drafts', async () => {
+  const letter = {
+    ...blank(),
+    paper: 30,
+    stamp: 16,
+    effect: 5,
+    parts: { print: 9, frame: 1, ruling: 2 },
+    message: '겨울',
+  }
+  const token = await encodeLetter(letter)
+  const file = { ...createBackup(), mail: [{ ...entry, token }], drafts: [{ ...draft, letter }] }
+  mergeBackup(await readBackup(JSON.stringify(file)))
+  assert.deepEqual(createBackup(), file)
+})
+
 test('import preserves local classification, stars and preferences, including on repeat', async () => {
   const token = await encodeLetter({ ...blank(), message: '잠긴 글' }, '비밀번호')
   const locked = { ...entry, token, box: 'received' }

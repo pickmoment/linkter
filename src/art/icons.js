@@ -1,4 +1,5 @@
 const paths = {
+  gallery: 'M3 4h18v16H3zM3 17l6-7 5 6 3-3 4 5M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0',
   download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
   upload: 'M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5',
   sound: 'M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 5q6 7 0 14',

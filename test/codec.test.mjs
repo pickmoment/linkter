@@ -1,6 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { blank, changePart, defaultMotion } from '../src/catalog.js'
+import {
+  blank,
+  changePart,
+  defaultMotion,
+  effects,
+  isCard,
+  prints,
+  stamps,
+  defaultsFor,
+} from '../src/catalog.js'
 import { encodeLetter, decodeLetter, isLocked } from '../src/link/codec.js'
 import { compact, expand } from '../src/link/text.js'
 
@@ -49,7 +58,87 @@ test('v3 art, frame and ruling add at most two URL characters', async () => {
   assert.deepEqual(await decodeLetter(token, pw), letter)
   const original = await encodeLetter({ ...letter, parts: undefined }, pw)
   assert.ok([1, 2].includes(token.length - original.length))
-  await assert.rejects(encodeLetter({ ...letter, parts: { print: 6, frame: 1, ruling: 0 } }))
+  await assert.rejects(
+    encodeLetter({ ...letter, parts: { print: prints.length, frame: 1, ruling: 0 } }),
+  )
+})
+test('expanded stationery works with old choices, custom prints, sounds and locked cards', async () => {
+  const base = { ...blank(), message: '안녕' }
+  for (let paper = 20; paper <= 31; paper++) {
+    assert.equal(isCard(paper), paper >= 26)
+    assert.equal(defaultsFor(paper).print, 6 + ((paper - 20) % 6))
+  }
+  const seen = new Set()
+  for (const paper of [8, 19, ...Array.from({ length: 12 }, (_, i) => 20 + i)]) {
+    for (let stamp = 0; stamp < stamps.length; stamp++) {
+      for (let effect = 0; effect < effects.length; effect++) {
+        const letter = { ...base, paper, stamp, effect, font: 10 }
+        const token = await encodeLetter(letter)
+        assert.ok(!seen.has(token))
+        seen.add(token)
+        assert.deepEqual(await decodeLetter(token), letter)
+      }
+    }
+  }
+  const motion = { open: 4, turn: 4, openSound: 5, turnSound: 5 }
+  for (const paper of [8, 14, 20, 31]) {
+    for (let print = 0; print < prints.length; print++) {
+      const letter = { ...base, paper, parts: { print, frame: 3, ruling: 2 }, motion }
+      assert.deepEqual(await decodeLetter(await encodeLetter(letter)), letter)
+    }
+  }
+  const letter = {
+    ...base,
+    paper: 31,
+    stamp: 29,
+    effect: 8,
+    font: 10,
+    motion,
+    to: '친구',
+    from: '봄',
+  }
+  changePart(letter, 'print', 10)
+  const token = await encodeLetter(letter, '겨울')
+  assert.ok(isLocked(token))
+  assert.deepEqual(await decodeLetter(token, '겨울'), letter)
+})
+
+test('new art stamps keep the same link length as the first collection', async () => {
+  const base = { ...blank(), message: '까치가 전하는 편지', stamp: 12 }
+  for (const letter of [
+    base,
+    {
+      ...base,
+      paper: 31,
+      parts: { print: 4, frame: 1, ruling: 2 },
+      motion: { ...defaultMotion, open: 3 },
+    },
+  ]) {
+    const reference = await encodeLetter(letter)
+    for (let stamp = 18; stamp < stamps.length; stamp++) {
+      const token = await encodeLetter({ ...letter, stamp })
+      assert.equal(token.length, reference.length)
+      assert.deepEqual(await decodeLetter(token), { ...letter, stamp })
+    }
+  }
+})
+
+test('rejects reserved old styles, malformed and incomplete expanded options', async () => {
+  for (const header of [
+    [0xcf, 252],
+    [15, 252, 1],
+    [0, 0, 254],
+    [0, 4, 254, 0],
+    [0, 0, 255, 0, 1],
+    [0, 0, 255, 0, 25, 0],
+    [0, 0, 255, 0, 0, 36],
+    [0, 0, 254, 0xff],
+    [0, 4, 254, 0, 144],
+    [15, 0, 254, 0],
+    [0, 112, 252, 0],
+  ]) {
+    await assert.rejects(decodeLetter(Buffer.from(header).toString('base64url')))
+  }
 })
 test('all 900 presentation combinations round-trip with and without custom stationery', async () => {
   const parts = { print: 4, frame: 1, ruling: 2 }
@@ -187,5 +276,7 @@ test('reject malformed URLs and out of bounds fields', async () => {
   }
   await assert.rejects(encodeLetter({ ...blank(), message: 'x'.repeat(1001) }))
   await assert.rejects(encodeLetter({ ...blank(), from: 'x\0y' }))
-  await assert.rejects(encodeLetter({ ...blank(), effect: 4 }))
+  await assert.rejects(encodeLetter({ ...blank(), effect: effects.length }))
+  await assert.rejects(encodeLetter({ ...blank(), stamp: stamps.length }))
+  await assert.rejects(encodeLetter({ ...blank(), paper: 32 }))
 })

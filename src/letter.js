@@ -3,7 +3,8 @@ import { postmark } from './art/postage.js'
 
 function particles(effect) {
   if (effect === 'still') return ''
-  return Array.from({ length: 12 }, (_, i) => '<i style="--i:' + i + '"></i>').join('')
+  const count = { rain: 32, confetti: 22, stars: 18 }[effect] ?? 12
+  return Array.from({ length: count }, (_, i) => '<i style="--i:' + i + '"></i>').join('')
 }
 export function cover(letter) {
   const [, , layout, title] = papers[letter.paper]
