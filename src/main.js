@@ -1,6 +1,7 @@
 import './style/base.css'
 import './style/fonts.css'
 import './style/letter.css'
+import './style/cards.css'
 
 const app = document.querySelector('#app')
 if (location.href.includes('#')) {

@@ -143,18 +143,33 @@ try {
     await click('편집으로 돌아가기')
     await click('카드')
     assert.equal(await page.locator('.samples button').count(), 12)
+    const thumbnails = await page
+      .locator('.samples .mini')
+      .evaluateAll((items) => items.map((item) => getComputedStyle(item).backgroundImage))
+    assert.ok(thumbnails.every((image) => image.includes('card-')))
+    assert.equal(new Set(thumbnails).size, 12)
     await click('추석 카드')
     await click('단풍잎')
     await page.locator('#effect').selectOption('6')
     await screenshot(page, 'autumn')
     await click('미리보기')
     assert.equal(await page.locator('.preview .card-face').textContent(), '풍성한 한가위')
+    const faceImage = () =>
+      page.locator('.preview .card-face').evaluate((face) => getComputedStyle(face).backgroundImage)
+    assert.equal(
+      await faceImage(),
+      await page.locator('.mini.harvest').evaluate((el) => getComputedStyle(el).backgroundImage),
+    )
     await click('카드 뒤집기')
     await page.locator('.preview .card.art-autumn .fall.leaves').waitFor({ state: 'attached' })
     await click('편집으로 돌아가기')
     await click('세부 꾸미기')
     await click('겨울 마을')
     await page.locator('.page.art-winter .print-stamp.art-maple').waitFor()
+    await click('미리보기')
+    assert.match(await faceImage(), /winter-/)
+    assert.doesNotMatch(await faceImage(), /card-harvest/)
+    await click('편집으로 돌아가기')
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await click('새 편지')
     await page.getByLabel('받는 사람').fill('소중한 나의 친구')

@@ -1,6 +1,7 @@
 // Deterministic landscapes and botanical prints. Regenerate only when changing the artwork.
 import { createCanvas, Path2D } from '@napi-rs/canvas'
 import { writeFileSync, mkdirSync } from 'node:fs'
+import { drawCards } from './cards.mjs'
 const path = 'src/art/prints'
 mkdirSync(path, { recursive: true })
 let seed = 5241
@@ -836,3 +837,26 @@ autumn()
 winter()
 dawn()
 stamps()
+
+// Transparent illustrations share the landscape underneath with the stationery.
+seed = 2512
+start('transparent')
+drawCards({
+  c,
+  W,
+  H,
+  place,
+  shape,
+  fill,
+  stroke,
+  gradient,
+  oval,
+  branch,
+  flower,
+  random,
+  jitter,
+  save(name) {
+    texture('card-' + name, 0.73, 82)
+    c.clearRect(0, 0, W, H)
+  },
+})

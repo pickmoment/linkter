@@ -84,9 +84,6 @@
   aspect-ratio: 1.55;
   outline-offset: -4px;
 }
-.scene .card-face span {
-  font-size: 8px;
-}
 .scene .sample-sheet {
   width: 45%;
   height: 78px;

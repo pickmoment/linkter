@@ -14,6 +14,7 @@ export default defineConfig({
           ...Object.fromEntries(
             [
               'nanum-myeongjo',
+              'great-vibes',
               'gowun-batang',
               'song-myung',
               'hahmlet',

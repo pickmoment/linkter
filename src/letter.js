@@ -6,13 +6,17 @@ function particles(effect) {
   const count = { rain: 32, confetti: 22, stars: 18 }[effect] ?? 12
   return Array.from({ length: count }, (_, i) => '<i style="--i:' + i + '"></i>').join('')
 }
-export function cover(letter) {
+export function cover(letter, miniature = false) {
   const [, , layout, title] = papers[letter.paper]
-  const face = document.createElement('button')
-  face.type = 'button'
-  face.className = 'card-face art-' + artOf(letter) + ' ' + layout
+  const face = document.createElement(miniature ? 'span' : 'button')
+  face.className =
+    (miniature ? 'mini' : 'card-face') + ' card-print art-' + artOf(letter) + ' ' + layout
   face.dataset.frame = partsOf(letter).frame
-  face.setAttribute('aria-label', '카드 뒤집기')
+  if (!miniature) {
+    face.type = 'button'
+    face.setAttribute('aria-label', '카드 뒤집기')
+    if (title) face.setAttribute('aria-description', title)
+  }
   face.innerHTML = '<span>' + title + '</span>'
   return face
 }

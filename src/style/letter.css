@@ -5,22 +5,27 @@
 .art-poppy {
   --art: url('../art/prints/poppy.webp');
   --tint: #fff4ee;
+  --accent: #ae402e;
 }
 .art-olive {
   --art: url('../art/prints/olive.webp');
   --tint: #f5f4e7;
+  --accent: #355542;
 }
 .art-linen {
   --art: url('../art/prints/linen.webp');
   --tint: #fcf7eb;
+  --accent: #235550;
 }
 .art-coast {
   --art: url('../art/prints/coast.webp');
   --tint: #f4f8f6;
+  --accent: #205363;
 }
 .art-dusk {
   --art: url('../art/prints/dusk.webp');
   --tint: #1d334e;
+  --accent: #ffe6ae;
 }
 .art-blossom {
   --art: url('../art/prints/blossom.webp');
@@ -355,18 +360,6 @@
 .reading .page .body-text {
   min-height: 4lh;
 }
-.card .heading,
-.card-face span {
-  font:
-    italic 38px Georgia,
-    serif;
-  text-align: center;
-  color: var(--accent, #854534);
-}
-.card .heading {
-  margin: 10px auto 20px;
-  width: 76%;
-}
 .page.card {
   padding-bottom: 54px;
 }
@@ -385,35 +378,11 @@
   width: 9%;
   right: 4%;
 }
-.card.invite .heading {
-  color: var(--accent, #505e43);
-  letter-spacing: 0.05em;
-}
 .card.invite:before,
 .card.thanks:before {
   background-size: 50% auto;
   background-position: left bottom;
   opacity: 0.64;
-}
-.card.art-dusk .heading {
-  color: #ffe2ae;
-}
-:is(.love, .cheer, .comfort, .harvest) > .heading,
-.card-face:is(.love, .cheer, .comfort, .harvest) > span {
-  font-family: var(--title-font), serif;
-  font-style: normal;
-}
-.love {
-  --title-font: nanum-brush-script;
-}
-.cheer {
-  --title-font: gamja-flower;
-}
-.comfort {
-  --title-font: nanum-pen-script;
-}
-.harvest {
-  --title-font: song-myung;
 }
 .page[data-ruling='2'] :is(.body-text:not(:has(textarea)), textarea) {
   --guide: color-mix(in srgb, currentColor 12%, transparent);
@@ -465,9 +434,6 @@
   background: repeating-linear-gradient(transparent 0 30px, #948b7445 30px 31px) 20px center/100%
     140px no-repeat;
   pointer-events: none;
-}
-.card.postcard:before {
-  opacity: 0.19;
 }
 .card.postcard .heading {
   font: 16px Georgia;
@@ -652,9 +618,6 @@
     --size: 17px;
     --leading: 35px;
   }
-  .card .heading {
-    font-size: 29px;
-  }
   .page.plain {
     padding-bottom: 52px;
   }
@@ -699,12 +662,6 @@
   .reading .page {
     min-height: min(560px, 76dvh);
   }
-  .card .heading {
-    font-size: 22px;
-    width: 84%;
-    align-self: flex-start;
-    margin-left: 0;
-  }
   .card.postcard {
     padding-right: 7%;
   }
@@ -725,9 +682,6 @@
   }
   .page.card:not(.panorama) {
     padding-bottom: 38px;
-  }
-  .card.postcard:before {
-    opacity: 0.28;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -766,9 +720,6 @@
 .page.card.panorama:before {
   height: 380px;
   background-size: 100% auto;
-}
-.card.birthday:before {
-  opacity: 0.33;
 }
 .page.plain:before {
   height: min(70cqi, 100%);

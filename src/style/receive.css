@@ -244,41 +244,12 @@
   overflow: clip;
 }
 .card-face {
-  aspect-ratio: 1.55;
+  aspect-ratio: 1.5;
   min-height: 0;
-  background: var(--art) center bottom/cover;
   transition: transform 0.35s;
-  overflow: hidden;
 }
 .card-face:not(.opening):hover {
   transform: perspective(1600px) rotateY(-5deg) rotateZ(-0.7deg);
-}
-.card-face span {
-  position: absolute;
-  inset: 22% 5% auto;
-  font-size: clamp(24px, 5vw, 58px);
-}
-.card-face.invite span {
-  color: #30564a;
-}
-.card-face.postcard span {
-  font: clamp(12px, 2.3vw, 24px) Georgia;
-  letter-spacing: 0.36em;
-  color: #32555d;
-}
-.card-face.congrats span {
-  top: 43%;
-  font-size: clamp(23px, 5vw, 52px);
-}
-.card-face.art-dusk span {
-  color: #ffe2ae;
-}
-.card-face:is(.art-autumn, .art-winter, .art-blossom, .art-tea, .art-dawn, .art-meadow) span {
-  color: var(--accent);
-  top: 19%;
-}
-.reading .card-face:is(.love, .cheer, .comfort) span {
-  font-size: clamp(32px, 7vw, 82px);
 }
 .card-face.opening,
 .card.opening {
@@ -364,8 +335,7 @@
 }
 @media (max-width: 600px) {
   .card-face {
-    min-height: 0;
-    aspect-ratio: 1.28;
+    aspect-ratio: 1.4;
   }
 }
 .compose-link {

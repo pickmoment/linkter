@@ -1,6 +1,7 @@
 import { papers, fonts, stamps, effects, isCard } from '../catalog.js'
 import { icon } from '../art/icons.js'
 import { stamp } from '../art/postage.js'
+import { cover } from '../letter.js'
 import { dialog } from './dialog.js'
 import { mountParts } from './parts.js'
 import { presentation } from './presentation.js'
@@ -72,14 +73,11 @@ export function mountControls(panel, letter, onChange) {
     gallery.hidden = custom
     get('.parts').hidden = !custom
     if (custom) return
-    for (const [id, [art, name, layout, title]] of Object.entries(papers)) {
+    for (const [id, [art, name, layout]] of Object.entries(papers)) {
       if (isCard(id) !== cards) continue
-      const btn = choice(
-        'paper',
-        id,
-        name,
-        `<span class="mini art-${art} ${layout}">${title || ''}</span><i>${icon('check')}</i>`,
-      )
+      const btn = choice('paper', id, name, `<i>${icon('check')}</i>`)
+      if (cards) btn.prepend(cover({ paper: id }, true))
+      else btn.insertAdjacentHTML('afterbegin', `<span class="mini art-${art} ${layout}"></span>`)
       gallery.append(btn)
     }
   }

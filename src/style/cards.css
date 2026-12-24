@@ -1,0 +1,174 @@
+@font-face {
+  font-family: 'Great Vibes';
+  src: url('@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* The cover, picker and motion sample share a single composition at every size. */
+.card-print {
+  display: block;
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  background:
+    var(--decoration, none),
+    var(--art) var(--tint);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.card-print > span {
+  position: absolute;
+  inset: var(--title-y, 30%) 0 auto;
+  translate: 0 -50%;
+  white-space: nowrap;
+  font-size: var(--title-size, 11cqi);
+}
+.card-print > span,
+.card .heading {
+  font-family: var(--title-font, 'Great Vibes'), Georgia, serif;
+  line-height: 1.24;
+  font-weight: 400;
+  text-align: center;
+  letter-spacing: normal;
+  color: var(--accent, #88442d);
+}
+.card .heading {
+  font-size: min(7.8cqi, 49px);
+  width: 74%;
+  margin: 0 auto 14px;
+  white-space: nowrap;
+}
+.card:not(.postcard) .heading:not(:empty):after {
+  content: '';
+  display: block;
+  width: 35%;
+  height: 8px;
+  margin: 5px auto 0;
+  background:
+    linear-gradient(currentColor 0 0) left center / 41% 1px,
+    radial-gradient(ellipse closest-side, currentColor 88%, transparent) center / 6px 6px,
+    linear-gradient(currentColor 0 0) right center / 41% 1px;
+  background-repeat: no-repeat;
+  opacity: 0.5;
+}
+.card .address-line b {
+  color: var(--accent, #854534);
+}
+.card .frank svg {
+  width: 142%;
+}
+
+.postcard {
+  --title-font: Georgia;
+  --title-y: 34%;
+  --title-size: 6.2cqi;
+}
+.card-print.postcard > span {
+  letter-spacing: 0.21em;
+  text-indent: 0.21em;
+}
+.postcard.art-coast {
+  --decoration: url('../art/prints/card-postcard.webp');
+}
+.postcard.art-coast[data-frame='0']:is(.card-print, .card) {
+  border: clamp(3px, 0.85cqi, 7px) solid transparent;
+  border-image: repeating-linear-gradient(
+      135deg,
+      #c85344 0 1.5%,
+      #fffaf0 1.5% 3%,
+      #316376 3% 4.5%,
+      #fffaf0 4.5% 6%
+    )
+    6;
+}
+.thanks.art-poppy {
+  --decoration: url('../art/prints/card-thanks.webp');
+  --title-y: 49%;
+  --title-size: 14cqi;
+}
+.invite.art-olive {
+  --decoration: url('../art/prints/card-invite.webp');
+  --title-y: 46%;
+  --title-size: 11.2cqi;
+}
+.birthday.art-dusk {
+  --decoration: url('../art/prints/card-birthday.webp');
+  --title-size: 10cqi;
+  --title-y: 32%;
+}
+.panorama.art-lake {
+  --decoration: url('../art/prints/card-panorama.webp');
+}
+.congrats.art-linen {
+  --decoration: url('../art/prints/card-congrats.webp');
+  --title-y: 50%;
+  --title-size: 10.9cqi;
+}
+.love {
+  --title-font: nanum-brush-script;
+  --title-size: 15cqi;
+}
+.love.art-blossom {
+  --decoration: url('../art/prints/card-love.webp');
+}
+.cheer {
+  --title-font: gamja-flower;
+  --title-size: 11.6cqi;
+  --title-y: 28%;
+}
+.cheer.art-meadow {
+  --decoration: url('../art/prints/card-cheer.webp');
+}
+.comfort {
+  --title-font: nanum-pen-script;
+  --title-size: 12cqi;
+}
+.comfort.art-tea {
+  --decoration: url('../art/prints/card-comfort.webp');
+}
+.harvest {
+  --title-font: song-myung;
+  --title-size: 8.5cqi;
+}
+.harvest.art-autumn {
+  --decoration: url('../art/prints/card-harvest.webp');
+}
+.christmas.art-winter {
+  --decoration: url('../art/prints/card-christmas.webp');
+  --title-size: 9.8cqi;
+  --title-y: 34%;
+}
+.newyear.art-dawn {
+  --decoration: url('../art/prints/card-newyear.webp');
+  --title-size: 9.7cqi;
+  --title-y: 34%;
+}
+
+/* Limit ink behind the message to the illustrated foot of the sheet. */
+.page.card:is(.birthday, .love, .harvest, .congrats, .postcard):not(
+    .custom-print,
+    .compact
+  ):before {
+  background-image: var(--decoration), var(--art);
+}
+.page.card:is(.birthday, .congrats, .postcard):not(.compact) {
+  padding-bottom: min(18cqw, 88px);
+}
+.page.card:is(.birthday, .congrats, .postcard):not(.compact):before {
+  mask-image: linear-gradient(to top, black, #0003 min(18cqi, 20%), transparent min(45cqi, 55%));
+  opacity: 1;
+}
+.page.card.birthday.art-dusk:not(.compact):before {
+  background-size:
+    58% auto,
+    100% auto;
+  background-position:
+    24% bottom,
+    center bottom;
+  mask-image: linear-gradient(to top, black, #0008 12cqi, transparent 25cqi);
+}
+@media (max-width: 600px) {
+  .card .heading {
+    margin-bottom: 7px;
+  }
+}
